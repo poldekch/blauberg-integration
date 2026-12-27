@@ -84,6 +84,16 @@ class ClientTest(unittest.TestCase):
         self.assertEqual(state.unit_type, "Vento Expert Duo A30-1 W V.2")
         self.assertIs(state.humidity_exceeded, False)
 
+    def test_humidity_boost(self):
+        for power, enabled, exceeded in ((1, 1, 1), (0, 1, 1), (1, 0, 1), (1, 1, 0)):
+            self.unit.params.update(
+                {1: bytes((power,)), 0x0F: bytes((enabled,)), 0x304: bytes((exceeded,))}
+            )
+            boost = self.client.read().humidity_boost
+            self.assertIs(boost, bool(power and enabled and exceeded))
+        del self.unit.params[0x304]
+        self.assertIsNone(self.client.read().humidity_boost)
+
     def test_presets(self):
         for mode, name, percentage in ((1, "low", 33), (2, "medium", 67), (3, "high", 100)):
             self.unit.params[2] = bytes((mode,))

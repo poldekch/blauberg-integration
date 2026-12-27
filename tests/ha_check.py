@@ -89,6 +89,8 @@ async def main():
     check("machine hours", state.attributes["machine_hours"], "300d 12h 30m")
     check("filter", hass.states.get("binary_sensor.bedroom_fan_filter").state, "on")
     check("alarm", hass.states.get("binary_sensor.bedroom_fan_alarm").state, "off")
+    boost = "binary_sensor.bedroom_fan_humidity_boost"
+    check("boost off", hass.states.get(boost).state, "off")
     check("offline unit skipped", hass.states.get("fan.offline_fan"), None)
 
     def sensors():
@@ -134,12 +136,16 @@ async def main():
     check("filter days", sensors()[1], ("90.0", "d"))
 
     # Changed on the unit or in the app.
+    unit.params[0x0304] = b"\x01"
+    await asyncio.sleep(2)
+    check("boost on", hass.states.get(boost).state, "on")
     unit.params[0x0F], unit.params[0x19] = b"\x00", b"\x50"
     unit.params[0x83], unit.params[2], unit.params[0x44] = b"\x02", b"\xff", b"\xff"
     await asyncio.sleep(3)
     alarm = hass.states.get("binary_sensor.bedroom_fan_alarm")
     check("alarm", (alarm.state, alarm.attributes["reason"]), ("on", "low_battery"))
     check("remote humidity", [hass.states.get(e).state for e in (switch, number)], ["off", "80"])
+    check("boost ends", hass.states.get(boost).state, "off")
     check("remote speed", hass.states.get(FAN).attributes["percentage"], 100)
 
     unit.silent = True

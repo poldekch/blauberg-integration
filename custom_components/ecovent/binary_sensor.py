@@ -1,4 +1,4 @@
-"""Alerts reported by the unit."""
+"""Alerts and humidity boost."""
 
 from __future__ import annotations
 
@@ -22,11 +22,13 @@ async def async_setup_platform(
     async_add_entities: AddEntitiesCallback,
     discovery_info: DiscoveryInfoType | None = None,
 ) -> None:
-    """Set up the alerts; called by the fan platform."""
+    """Set up the binary sensors; called by the fan platform."""
     if discovery_info is None:
         return
     coordinator = hass.data[DATA_KEY].coordinators[discovery_info[CONF_DEVICE_ID]]
-    async_add_entities([FilterAlert(coordinator), AlarmAlert(coordinator)])
+    async_add_entities(
+        [FilterAlert(coordinator), AlarmAlert(coordinator), HumidityBoost(coordinator)]
+    )
 
 
 class FilterAlert(EcoventEntity, BinarySensorEntity):
@@ -62,3 +64,18 @@ class AlarmAlert(EcoventEntity, BinarySensorEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return what is wrong: ok, alarm or low_battery."""
         return {"reason": self.coordinator.data.alarm}
+
+
+class HumidityBoost(EcoventEntity, BinarySensorEntity):
+    """On while the unit runs faster because of humidity."""
+
+    _attr_device_class = BinarySensorDeviceClass.RUNNING
+    _attr_icon = "mdi:fan-plus"
+
+    def __init__(self, coordinator: EcoventCoordinator) -> None:
+        super().__init__(coordinator, "humidity boost")
+
+    @property
+    def is_on(self) -> bool | None:
+        """Return whether the unit is boosting."""
+        return self.coordinator.data.humidity_boost

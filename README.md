@@ -82,7 +82,7 @@ If you changed the password, keep it in `secrets.yaml` and use
 
 ## Entities
 
-Each unit gets nine entities. For a unit named "Bedroom fan":
+Each unit gets ten entities. For a unit named "Bedroom fan":
 
 | Entity | Description |
 | --- | --- |
@@ -90,6 +90,7 @@ Each unit gets nine entities. For a unit named "Bedroom fan":
 | `select.bedroom_fan_airflow` | `ventilation`, `heat_recovery` or `air_supply` |
 | `switch.bedroom_fan_humidity_control` | Whether the unit speeds up when humidity is above the threshold |
 | `number.bedroom_fan_humidity_threshold` | Humidity threshold, 40-80 % |
+| `binary_sensor.bedroom_fan_humidity_boost` | On while the unit runs faster because of humidity; the fan entity keeps showing the set speed |
 | `sensor.bedroom_fan_humidity` | Humidity measured by the unit |
 | `sensor.bedroom_fan_filter_time_left` | Days until the filter reminder |
 | `sensor.bedroom_fan_running_hours` | Total running time in hours |

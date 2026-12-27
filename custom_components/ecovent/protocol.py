@@ -305,6 +305,12 @@ class DeviceState:
         return self._bool(P_HUMIDITY_STATUS)
 
     @property
+    def humidity_boost(self) -> bool | None:
+        """Whether the unit runs faster than its set speed because of humidity."""
+        parts = (self.power, self.humidity_sensor_enabled, self.humidity_exceeded)
+        return None if None in parts else all(parts)
+
+    @property
     def unit_type(self) -> str | None:
         """Model name."""
         value = self._int(P_UNIT_TYPE)
