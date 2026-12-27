@@ -1,7 +1,7 @@
 # Blauberg Vento for Home Assistant
 
 [![CI](https://github.com/poldekch/blauberg-integration/actions/workflows/ci.yml/badge.svg)](https://github.com/poldekch/blauberg-integration/actions/workflows/ci.yml)
-[![HACS custom](https://img.shields.io/badge/HACS-custom-orange.svg)](https://hacs.xyz)
+[![Marketplace custom](https://img.shields.io/badge/Marketplace-custom-orange.svg)](https://www.home-assistant.io/integrations/marketplace/)
 
 Control and monitor Blauberg Vento Expert ventilation units over your local
 network. No cloud account is needed.
@@ -23,26 +23,33 @@ protocol and may work, but are untested.
 
 ## Installation
 
-You need Home Assistant 2026.12 or newer and [HACS](https://hacs.xyz).
+You need Home Assistant 2026.12 or newer. The integration is installed through the
+[Marketplace](https://www.home-assistant.io/integrations/marketplace/), which is
+built into Home Assistant and replaces HACS.
 
-[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=poldekch&repository=blauberg-integration&category=integration)
+1. Go to **Settings** > **Marketplace** and accept the warning if you see one.
+2. Select **Add from link**, enter
+   `https://github.com/poldekch/blauberg-integration`, and select **Add**. The
+   Marketplace asks you to connect your GitHub account if you have not yet.
+3. Open **Blauberg Vento** in the list and install it. Once it is added, this
+   button opens it too:
 
-1. Click the button above. Or, in HACS, open the three-dot menu, choose
-   **Custom repositories**, and add `https://github.com/poldekch/blauberg-integration` with the type
-   **Integration**.
-2. Click **Download**.
-3. Add your units to `configuration.yaml` as shown below.
-4. Restart Home Assistant.
+   [![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=poldekch&repository=blauberg-integration&category=integration)
+4. Add your units to `configuration.yaml` as shown below.
+5. Restart Home Assistant.
 
-HACS then tells you when there is an update.
+Updates then appear under **Settings** > **Updates**.
 
 ### Replacing 49jan/hass-ecovent
 
 This integration uses the same `ecovent` platform and YAML as
 [49jan/hass-ecovent](https://github.com/49jan/hass-ecovent), so entity IDs,
-automations and dashboards carry over. Only one of the two can be installed:
+automations and dashboards carry over. The Marketplace refuses to install both,
+so uninstall the old one first:
 
-1. Remove the old integration in HACS. Keep your YAML, and **do not restart yet**.
+1. In **Settings** > **Marketplace**, open the old integration, then select the
+   three-dot menu > **Uninstall**. Keep your YAML, and **do not restart yet**,
+   even if Home Assistant suggests it.
 2. Install this one as above, then restart.
 
 What is different:
@@ -137,8 +144,8 @@ docker run --rm -v "$PWD:/repo:ro" --entrypoint python3 \
 ```
 
 To release, raise `version` in `custom_components/ecovent/manifest.json` and
-push to `main`. Once the checks pass, CI publishes the release and HACS offers
-the update.
+push to `main`. Once the checks pass, CI publishes the release and the
+Marketplace offers the update.
 
 ## Credits and licence
 
