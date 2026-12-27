@@ -1,0 +1,26 @@
+{
+  "entity": {
+    "fan": {
+      "unit": {
+        "state_attributes": {
+          "preset_mode": {
+            "state": {
+              "low": "Low",
+              "medium": "Medium",
+              "high": "High"
+            }
+          }
+        }
+      }
+    },
+    "select": {
+      "airflow": {
+        "state": {
+          "ventilation": "Ventilation",
+          "heat_recovery": "Heat recovery",
+          "air_supply": "Air supply"
+        }
+      }
+    }
+  }
+}

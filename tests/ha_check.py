@@ -28,6 +28,7 @@ from homeassistant.core import HomeAssistant  # noqa: E402
 from homeassistant.exceptions import HomeAssistantError  # noqa: E402
 from homeassistant.helpers import entity_registry  # noqa: E402
 from homeassistant.helpers.service import async_get_all_descriptions  # noqa: E402
+from homeassistant.helpers.translation import async_get_translations  # noqa: E402
 from homeassistant.setup import async_setup_component  # noqa: E402
 
 FAN = "fan.bedroom_fan"
@@ -134,6 +135,19 @@ async def main():
 
     entry = entity_registry.async_get(hass).async_get(FAN)
     check("registry id", (entry.platform, entry.unique_id), ("ecovent", "0011223344556677"))
+    # Every option in the dropdowns has a label.
+    labels = await async_get_translations(hass, "en", "entity")
+    for entity_id, attribute, path in (
+        (FAN, "preset_modes", "state_attributes.preset_mode.state"),
+        ("select.bedroom_fan_airflow", "options", "state"),
+    ):
+        entry = entity_registry.async_get(hass).async_get(entity_id)
+        prefix = f"component.ecovent.entity.{entry.domain}.{entry.translation_key}.{path}"
+        options = hass.states.get(entity_id).attributes[attribute]
+        shown = [labels.get(f"{prefix}.{option}") for option in options]
+        check(f"{entry.domain} labels", None not in shown and len(shown) == 3, True)
+        print("    ", shown)
+
     described = (await async_get_all_descriptions(hass))["ecovent"]
     check("services.yaml", all(d.get("description") for d in described.values()), True)
     await hass.async_stop(force=True)

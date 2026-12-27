@@ -14,9 +14,12 @@ set_airflow:
       selector:
         select:
           options:
-            - heat_recovery
-            - ventilation
-            - air_supply
+            - label: Heat recovery
+              value: heat_recovery
+            - label: Ventilation
+              value: ventilation
+            - label: Air supply
+              value: air_supply
 clear_filter_reminder:
   name: Clear filter reminder
   description: Clear the filter reminder and restart its timer. Use after cleaning or replacing the filter.

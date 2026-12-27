@@ -30,6 +30,7 @@ class AirflowSelect(EcoventEntity, SelectEntity):
 
     _attr_icon = "mdi:swap-horizontal"
     _attr_options = list(AIRFLOWS.values())
+    _attr_translation_key = "airflow"
 
     def __init__(self, coordinator: EcoventCoordinator) -> None:
         super().__init__(coordinator, "airflow")

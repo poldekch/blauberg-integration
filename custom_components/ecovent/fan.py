@@ -162,6 +162,7 @@ class EcoventFan(EcoventEntity, FanEntity):
         | FanEntityFeature.TURN_OFF
     )
     _attr_preset_modes = list(PRESET_TO_MODE)
+    _attr_translation_key = "unit"
 
     @property
     def is_on(self) -> bool | None:

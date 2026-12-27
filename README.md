@@ -89,6 +89,9 @@ Each unit gets four entities. For a unit named "Bedroom fan":
 | `binary_sensor.bedroom_fan_filter` | On when the filter needs cleaning or replacing |
 | `binary_sensor.bedroom_fan_alarm` | On when there is a problem; the attribute `reason` is `alarm` or `low_battery` |
 
+Dashboards show friendly labels such as "Heat recovery". In automations, use the
+values from the table, such as `heat_recovery`.
+
 A speed of 0 turns the unit off. The lowest speed is 5 %, as in the app.
 
 The fan also has attributes for humidity, running time and the time left until
