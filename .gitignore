@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Vendor app: copyrighted, never commit
+*.apk
+*.xapk
+*.apks
+
+# Private Home Assistant files
+secrets.yaml
+.storage/
+*.log
+*.db
+.env
+
+# Editors and OS
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

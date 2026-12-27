@@ -1,0 +1,46 @@
+set_airflow:
+  name: Set airflow
+  description: Set the airflow mode.
+  target: &target
+    entity:
+      integration: ecovent
+      domain: fan
+  fields:
+    airflow:
+      name: Airflow
+      description: The airflow mode.
+      required: true
+      default: heat_recovery
+      selector:
+        select:
+          options:
+            - heat_recovery
+            - ventilation
+            - air_supply
+clear_filter_reminder:
+  name: Clear filter reminder
+  description: Clear the filter reminder and restart its timer. Use after cleaning or replacing the filter.
+  target: *target
+humidity_sensor_turn_on:
+  name: Turn on humidity sensor
+  description: Let the unit speed up when humidity is above the threshold.
+  target: *target
+humidity_sensor_turn_off:
+  name: Turn off humidity sensor
+  description: Stop the unit reacting to humidity.
+  target: *target
+set_humidity_sensor_treshold_percentage:
+  name: Set humidity threshold
+  description: Set the humidity above which the unit speeds up.
+  target: *target
+  fields:
+    percentage:
+      name: Percentage
+      description: Relative humidity.
+      required: true
+      example: 70
+      selector:
+        number:
+          min: 40
+          max: 80
+          unit_of_measurement: "%"

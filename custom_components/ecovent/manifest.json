@@ -1,0 +1,13 @@
+{
+  "domain": "ecovent",
+  "name": "Blauberg Vento",
+  "codeowners": ["@poldekch"],
+  "config_flow": false,
+  "dependencies": [],
+  "documentation": "https://github.com/poldekch/blauberg-integration",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/poldekch/blauberg-integration/issues",
+  "requirements": [],
+  "version": "2.0.0"
+}
