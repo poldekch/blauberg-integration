@@ -81,6 +81,8 @@ UNIT_TYPES = {
 }
 
 MIN_PERCENTAGE = 5  # lowest speed the app allows
+MIN_HUMIDITY_THRESHOLD = 40
+MAX_HUMIDITY_THRESHOLD = 80
 
 
 class EcoventError(Exception):

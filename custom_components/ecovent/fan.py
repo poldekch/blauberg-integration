@@ -46,6 +46,8 @@ from .coordinator import DATA_KEY, EcoventCoordinator, EcoventEntity
 from .protocol import (
     AIRFLOWS,
     DEFAULT_DEVICE_ID,
+    MAX_HUMIDITY_THRESHOLD,
+    MIN_HUMIDITY_THRESHOLD,
     MIN_PERCENTAGE,
     P_AIRFLOW,
     P_HUMIDITY_SENSOR,
@@ -70,7 +72,13 @@ PLATFORM_SCHEMA = FAN_PLATFORM_SCHEMA.extend(
     }
 )
 
-OTHER_PLATFORMS = (Platform.BINARY_SENSOR, Platform.SELECT)
+OTHER_PLATFORMS = (
+    Platform.BINARY_SENSOR,
+    Platform.NUMBER,
+    Platform.SELECT,
+    Platform.SENSOR,
+    Platform.SWITCH,
+)
 
 PRESET_TO_MODE = {name: mode for mode, name in SPEED_PRESETS.items()}
 AIRFLOW_TO_VALUE = {name: value for value, name in AIRFLOWS.items()}
@@ -133,7 +141,8 @@ async def async_setup_platform(
         SERVICE_SET_HUMIDITY_THRESHOLD,
         {
             vol.Required(ATTR_PERCENTAGE): vol.All(
-                vol.Coerce(int), vol.Range(min=40, max=80)
+                vol.Coerce(int),
+                vol.Range(min=MIN_HUMIDITY_THRESHOLD, max=MAX_HUMIDITY_THRESHOLD),
             )
         },
         "async_set_humidity_threshold",

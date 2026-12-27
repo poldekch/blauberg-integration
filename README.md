@@ -8,6 +8,8 @@ network. No cloud account is needed.
 
 - Turn units on and off, and set the speed and airflow mode
 - See the actual speed, including changes made in the app or on the unit
+- Let units speed up by themselves when it is humid
+- Track humidity, running hours and the time left until the filter is due
 - Get alerts for the filter, unit alarms and a low battery
 
 ## Supported units
@@ -80,12 +82,17 @@ If you changed the password, keep it in `secrets.yaml` and use
 
 ## Entities
 
-Each unit gets four entities. For a unit named "Bedroom fan":
+Each unit gets nine entities. For a unit named "Bedroom fan":
 
 | Entity | Description |
 | --- | --- |
 | `fan.bedroom_fan` | On/off, speed in percent, and the presets `low`, `medium` and `high` stored in the unit |
 | `select.bedroom_fan_airflow` | `ventilation`, `heat_recovery` or `air_supply` |
+| `switch.bedroom_fan_humidity_control` | Whether the unit speeds up when humidity is above the threshold |
+| `number.bedroom_fan_humidity_threshold` | Humidity threshold, 40-80 % |
+| `sensor.bedroom_fan_humidity` | Humidity measured by the unit |
+| `sensor.bedroom_fan_filter_time_left` | Days until the filter reminder |
+| `sensor.bedroom_fan_running_hours` | Total running time in hours |
 | `binary_sensor.bedroom_fan_filter` | On when the filter needs cleaning or replacing |
 | `binary_sensor.bedroom_fan_alarm` | On when there is a problem; the attribute `reason` is `alarm` or `low_battery` |
 
@@ -94,8 +101,8 @@ values from the table, such as `heat_recovery`.
 
 A speed of 0 turns the unit off. The lowest speed is 5 %, as in the app.
 
-The fan also has attributes for humidity, running time and the time left until
-the filter reminder.
+The fan also has humidity, running time and filter time left as attributes, for
+existing dashboards and automations.
 
 ## Actions
 

@@ -75,7 +75,7 @@ class EcoventEntity(CoordinatorEntity[EcoventCoordinator]):
         self._attr_unique_id = coordinator.client.device_id
         self._attr_name = coordinator.device_name
         if key:
-            self._attr_unique_id += f"_{key}"
+            self._attr_unique_id += f"_{key.replace(' ', '_')}"
             self._attr_name += f" {key}"
 
 

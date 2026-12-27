@@ -79,7 +79,9 @@ async def main():
         )
         return hass.states.get(FAN)
 
-    for state in hass.states.async_all(("fan", "select", "binary_sensor")):
+    for state in hass.states.async_all(
+        ("fan", "select", "binary_sensor", "switch", "number", "sensor")
+    ):
         print("    ", state.entity_id, state.state, dict(state.attributes))
     state = hass.states.get(FAN)
     check("on", state.state, "on")
@@ -88,6 +90,13 @@ async def main():
     check("filter", hass.states.get("binary_sensor.bedroom_fan_filter").state, "on")
     check("alarm", hass.states.get("binary_sensor.bedroom_fan_alarm").state, "off")
     check("offline unit skipped", hass.states.get("fan.offline_fan"), None)
+
+    def sensors():
+        names = ("humidity", "filter_time_left", "running_hours")
+        states = [hass.states.get(f"sensor.bedroom_fan_{name}") for name in names]
+        return [(s.state, s.attributes["unit_of_measurement"]) for s in states]
+
+    check("sensors", sensors(), [("50", "%"), ("0.0", "d"), ("7212.5", "h")])
 
     # What the automations and dashboards do.
     state = await call("fan", "set_percentage", percentage=0)
@@ -111,14 +120,26 @@ async def main():
     await call("ecovent", "set_humidity_sensor_treshold_percentage", percentage=60)
     check("humidity", (unit.params[0x0F], unit.params[0x19]), (b"\x01", b"\x3c"))
 
+    switch, number = "switch.bedroom_fan_humidity_control", "number.bedroom_fan_humidity_threshold"
+    check("humidity entities", [hass.states.get(e).state for e in (switch, number)], ["on", "60"])
+    await call("switch", "turn_off", switch)
+    await call("number", "set_value", number, value=45)
+    check("humidity set", (unit.params[0x0F], unit.params[0x19]), (b"\x00", b"\x2d"))
+    check("humidity shown", [hass.states.get(e).state for e in (switch, number)], ["off", "45"])
+    await call("switch", "turn_on", switch)
+    check("humidity on", (hass.states.get(switch).state, unit.params[0x0F]), ("on", b"\x01"))
+
     await call("ecovent", "clear_filter_reminder")
     check("reset", hass.states.get("binary_sensor.bedroom_fan_filter").state, "off")
+    check("filter days", sensors()[1], ("90.0", "d"))
 
     # Changed on the unit or in the app.
+    unit.params[0x0F], unit.params[0x19] = b"\x00", b"\x50"
     unit.params[0x83], unit.params[2], unit.params[0x44] = b"\x02", b"\xff", b"\xff"
     await asyncio.sleep(3)
     alarm = hass.states.get("binary_sensor.bedroom_fan_alarm")
     check("alarm", (alarm.state, alarm.attributes["reason"]), ("on", "low_battery"))
+    check("remote humidity", [hass.states.get(e).state for e in (switch, number)], ["off", "80"])
     check("remote speed", hass.states.get(FAN).attributes["percentage"], 100)
 
     unit.silent = True
